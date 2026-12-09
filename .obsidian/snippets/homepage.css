@@ -1,0 +1,879 @@
+/* =========================================================
+   Homepage.css | Obsidian 首页
+   01 参数  02 基础与模式补偿  03 Banner  04 品牌
+   05 搜索  06 快捷操作  07 索引  08 Dashboard  09 响应式
+   ========================================================= */
+
+/* 01 — 全局参数：间距统一在此处调节 */
+.homepage {
+    --home-logo-size: 64px;
+    --home-title-size: 56px;
+    --home-search-width: 720px;
+    --file-line-width: calc(var(--home-search-width) + 48px);
+    --home-action-gap: 8px;
+    --home-moc-gap: 16px;
+    --home-gap-welcome: -24px;
+    --home-gap-brand: 22px;
+    --home-gap-search: 34px;
+    --home-gap-actions: 24px;
+    --home-gap-moc: 32px;
+    --home-gap-dashboard: 36px;
+    --home-moc-height: 82px;
+
+    /* Dashboard */
+    --dashboard-width: var(--home-search-width, 720px);
+    --dashboard-gap: 40px;
+    --dashboard-top-space: var(--home-gap-dashboard);
+
+    --dashboard-title-size: 16px;
+    --dashboard-title-weight: 500;
+    --dashboard-title-icon-size: 18px;
+
+    --dashboard-font-size: 14px;
+    --dashboard-icon-size: 16px;
+
+    --dashboard-row-height: 30px;
+    --dashboard-row-padding: 8px;
+    --dashboard-row-radius: 6px;
+
+    --dashboard-title-color: var(--text-normal);
+    --dashboard-text-color: var(--text-muted);
+    --dashboard-icon-color: var(--text-muted);
+    --dashboard-border-color: var(--background-modifier-border);
+    --dashboard-hover-color: var(--background-modifier-hover);
+}
+
+/* 02 — 隐藏主页原生标题、属性和滚动条 */
+.homepage :is(.inline-title, .iconic-title-wrapper, .metadata-container,
+               .metadata-properties-heading, .metadata-properties) {
+    display: none !important;
+}
+.homepage, .homepage * { scrollbar-width: none !important; }
+.homepage::-webkit-scrollbar, .homepage *::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* 阅读模式：取消主题默认段落间距，仅由各模块控制。 */
+.homepage.markdown-preview-view {
+    --p-spacing: 0px;
+    position: relative;
+    isolation: isolate;
+}
+.homepage.markdown-preview-view :is(p, .el-p):has(.home-action, .home-moc) {
+    padding-block: 0 !important;
+}
+.homepage.markdown-preview-view .el-p:has(.home-action, .home-moc),
+.homepage.markdown-preview-view .el-div:has(.home-welcome, .home-brand),
+.homepage.markdown-preview-view .el-pre:has(.block-language-embedded-omnisearch),
+.homepage.markdown-preview-view .el-blockquote:has([data-callout="home-dashboard"]) {
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+}
+
+/* 实时预览：空白 Markdown 行额外占高，压缩非当前编辑行。
+   保留活动行和代码内容，避免影响正常编辑。 */
+.homepage.markdown-source-view.is-live-preview {
+    --home-gap-welcome: -6px;
+    --home-gap-brand: 16px;
+    --home-gap-search: 24px;
+    --home-gap-actions: 16px;
+    --home-gap-moc: 24px;
+    --home-gap-dashboard: 26px;
+}
+.homepage.markdown-source-view.is-live-preview
+.cm-line:not(.cm-active):not(.HyperMD-codeblock):has(> br:only-child) {
+    min-height: 6px !important;
+    line-height: 6px !important;
+    font-size: 6px !important;
+    padding-block: 0 !important;
+}
+.homepage.markdown-source-view.is-live-preview
+.cm-embed-block:has(.home-welcome, .home-brand, .block-language-embedded-omnisearch,
+                   [data-callout="home-dashboard"]) {
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+}
+
+/* 03 — Banner：顶部交给 Pixel Banner；底部保留原有图片变量 */
+.view-content:has(.homepage) {
+    --home-banner-radius: 16px;
+    --home-banner-margin: 24px;
+    --home-header-height: clamp(160px, 28vh, 320px);
+    --home-footer-height: clamp(120px, 17vh, 200px);
+    --footer-image: var(--home-footer-image);
+    position: relative;
+    isolation: isolate;
+}
+.view-content:has(.homepage)::after {
+    content: "";
+    position: absolute;
+    inset: auto var(--home-banner-margin) 0;
+    height: var(--home-footer-height);
+    border-radius: var(--home-banner-radius);
+    background: var(--footer-image) center bottom / cover no-repeat;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 90%);
+    pointer-events: none;
+    z-index: 0;
+}
+.view-content:has(.homepage) > :is(.markdown-preview-view, .markdown-source-view) {
+    position: relative;
+    z-index: 1;
+    background-color: transparent;
+}
+/* 为末尾列表预留可滚动空间，短窗口也可滚离底图。 */
+.homepage.markdown-preview-view .markdown-preview-sizer,
+.homepage.markdown-source-view.is-live-preview .cm-content {
+    padding-bottom: calc(var(--home-footer-height, 200px) + 24px) !important;
+}
+
+/* 04 — 欢迎语和品牌 */
+.homepage .home-welcome {
+    margin: var(--home-gap-welcome) auto 0 !important;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+}
+.homepage .home-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: var(--home-gap-brand) auto var(--home-gap-search) !important;
+}
+.homepage .home-logo {
+    display: block;
+    flex: 0 0 var(--home-logo-size);
+    width: var(--home-logo-size);
+    height: var(--home-logo-size);
+    background: var(--home-logo-image) center / contain no-repeat;
+}
+.homepage .home-brand span {
+    font-size: var(--home-title-size);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -2px;
+    color: var(--text-normal);
+}
+
+/* 05 — Embedded Omnisearch */
+.homepage .block-language-embedded-omnisearch {
+    position: relative;
+    width: 100%;
+    max-width: var(--home-search-width);
+    margin: 0 auto !important;
+}
+.homepage .block-language-embedded-omnisearch :is(input[type="text"], input[type="search"]) {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    padding: 0 24px 0 44px !important;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 24px;
+    background-color: var(--background-secondary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23888c95' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 16px center;
+    background-size: 18px;
+    font-size: 15px;
+    box-shadow: none;
+    transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.homepage .block-language-embedded-omnisearch input::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+}
+.homepage .block-language-embedded-omnisearch:has(input:placeholder-shown)::after {
+    content: "Search your vault...";
+    position: absolute;
+    top: 24px;
+    left: 44px;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+.homepage .block-language-embedded-omnisearch input:hover { border-color: var(--text-faint); }
+.homepage .block-language-embedded-omnisearch input:focus {
+    border-color: var(--interactive-accent);
+    box-shadow: 0 0 0 3px rgba(125,90,230,.08);
+    outline: none;
+}
+
+/* 06 — Quick Actions（Meta Bind） */
+/* 阅读模式与实时预览模式：按钮行居中 */
+.homepage.markdown-preview-view p:has(.home-action),
+.homepage.markdown-source-view .cm-line:has(.home-action) {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--home-action-gap);
+    width: 100%;
+    max-width: var(--home-search-width, 720px);
+    text-align: center !important;
+    margin: var(--home-gap-actions) auto 0 !important;
+}
+/* 等宽伸展：兼容按钮自身及 Meta Bind 外层包装，窄区域自动换行 */
+.homepage.markdown-preview-view p:has(.home-action) > :is(.home-action, :has(.home-action)),
+.homepage.markdown-source-view .cm-line:has(.home-action) > :is(.home-action, :has(.home-action)) {
+    flex: 1 1 max(105px, calc((100% - 4 * var(--home-action-gap)) / 5));
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 !important;
+}
+
+
+/* 按钮样式 */
+.homepage .home-action {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    white-space: nowrap;
+    gap: 8px;
+
+    width: 100%;
+    height: 36px;
+    padding: 0 4px;
+    margin-inline: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+
+    color: var(--text-muted);
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+/* 快捷操作实际按钮填满外层 */
+.homepage .home-action .mb-button-inner {
+    width: 100%;
+    justify-content: center;
+}
+
+/* 按钮图标 */
+.homepage .home-action svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.7;
+    flex-shrink: 0;
+}
+
+/* 鼠标悬停效果 */
+.homepage .home-action:hover {
+    color: var(--text-normal);
+    background: var(--background-modifier-hover) !important;
+}
+
+/* 鼠标点击效果 */
+.homepage .home-action:active {
+    transform: scale(0.97);
+}
+
+/* 键盘焦点效果 */
+.homepage .home-action:focus-visible {
+    outline: 2px solid var(--interactive-accent);
+    outline-offset: 2px;
+}
+
+
+/* 07 — Workspace 索引（Meta Bind） */
+/* 阅读模式与实时预览模式：索引行居中 */
+.homepage.markdown-preview-view p:has(.home-moc),
+.homepage.markdown-source-view .cm-line:has(.home-moc) {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--home-moc-gap);
+    width: 100%;
+    max-width: var(--home-search-width, 720px);
+    margin: var(--home-gap-moc) auto 0 !important;
+    text-align: center !important;
+}
+/* 等宽伸展：兼容按钮自身及 Meta Bind 外层包装，窄区域自动换行 */
+.homepage.markdown-preview-view p:has(.home-moc) > :is(.home-moc, :has(.home-moc)),
+.homepage.markdown-source-view .cm-line:has(.home-moc) > :is(.home-moc, :has(.home-moc)) {
+    flex: 1 1 max(105px, calc((100% - 3 * var(--home-moc-gap)) / 4));
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 !important;
+}
+
+
+/* Meta Bind 外层容器 */
+.homepage .home-moc {
+    display: inline-flex !important;
+    vertical-align: middle;
+    width: 100%;
+    margin: 0 !important;
+
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Meta Bind 实际按钮 */
+.homepage .home-moc .mb-button-inner {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box;
+
+    width: 100%;
+    height: var(--home-moc-height);
+    padding: 12px !important;
+    gap: 10px !important;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.2;
+
+    color: var(--text-muted);
+    background: transparent !important;
+    border: 1px solid var(--background-modifier-border) !important;
+    border-radius: 12px;
+    box-shadow: none !important;
+
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* 索引图标 */
+.homepage .home-moc .mb-button-inner svg {
+    display: block;
+    width: 24px !important;
+    height: 24px !important;
+    stroke-width: 1.6;
+    flex-shrink: 0;
+    margin: 0 !important;
+}
+
+/* 索引图标独立配色 */
+.homepage .moc-optics svg {
+    color: #6886bc !important;
+}
+
+.homepage .moc-projects svg {
+    color: #739d8d !important;
+}
+
+.homepage .moc-knowledge svg {
+    color: #bc9868 !important;
+}
+
+.homepage .moc-writing svg {
+    color: #9885b6 !important;
+}
+
+/* 鼠标悬停效果 */
+.homepage .home-moc .mb-button-inner:hover {
+    color: var(--text-normal);
+    background: var(--background-modifier-hover) !important;
+    border-color: var(--interactive-accent) !important;
+    transform: translateY(-2px);
+}
+
+/* 鼠标点击效果 */
+.homepage .home-moc .mb-button-inner:active {
+    transform: scale(0.97);
+}
+
+/* 08 — Dashboard：双栏、标题、Bases 与 Tasks */
+.homepage [data-callout="home-dashboard"] {
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: var(--dashboard-width);
+
+    margin: var(--dashboard-top-space) auto 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none !important;
+
+    container-type: inline-size;
+    overflow: visible;
+}
+
+/* 隐藏外层 Callout 标题 */
+
+.homepage [data-callout="home-dashboard"] > .callout-title {
+    display: none !important;
+}
+
+/* 双栏布局 */
+
+.homepage [data-callout="home-dashboard"] > .callout-content {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: var(--dashboard-gap);
+    align-items: start;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible;
+}
+
+/* 双栏子容器 */
+
+.homepage :is(
+    [data-callout="home-recent"],
+    [data-callout="home-todo"]
+) {
+    box-sizing: border-box;
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none !important;
+
+    overflow: visible;
+}
+
+/* Dashboard 栏目标题 */
+
+.homepage :is(
+    [data-callout="home-recent"],
+    [data-callout="home-todo"]
+) > .callout-title {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 8px;
+
+    margin: 0 0 8px !important;
+    padding: 0 0 12px !important;
+
+    min-height: 22px;
+
+    color: var(--dashboard-title-color);
+    background: transparent !important;
+
+    border: none !important;
+    border-bottom: 1px solid var(--dashboard-border-color) !important;
+    border-radius: 0;
+}
+
+/* 标题文字 */
+
+.homepage :is(
+    [data-callout="home-recent"],
+    [data-callout="home-todo"]
+) > .callout-title > .callout-title-inner {
+    font-size: var(--dashboard-title-size) !important;
+    font-weight: var(--dashboard-title-weight) !important;
+
+    line-height: 1.4;
+    letter-spacing: 0.1px;
+
+    color: var(--dashboard-title-color) !important;
+}
+
+/* Dashboard 标题图标 */
+
+/* 隐藏默认 Callout SVG 图标 */
+
+.homepage :is(
+    [data-callout="home-recent"],
+    [data-callout="home-todo"]
+) > .callout-title > .callout-icon svg {
+    display: none !important;
+}
+
+/* 图标容器 */
+
+.homepage :is(
+    [data-callout="home-recent"],
+    [data-callout="home-todo"]
+) > .callout-title > .callout-icon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--dashboard-title-icon-size);
+    height: var(--dashboard-title-icon-size);
+
+    flex: 0 0 var(--dashboard-title-icon-size);
+
+    margin: 0;
+    padding: 0;
+}
+
+/* 自定义 SVG Mask 基础样式 */
+
+.homepage :is(
+    [data-callout="home-recent"],
+    [data-callout="home-todo"]
+) > .callout-title > .callout-icon::before {
+    content: "";
+
+    display: block;
+    width: var(--dashboard-title-icon-size);
+    height: var(--dashboard-title-icon-size);
+
+    background-color: var(--dashboard-icon-color);
+
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+}
+
+/* Recently edited：History 图标 */
+
+.homepage [data-callout="home-recent"]
+> .callout-title > .callout-icon::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5M12 7v5l4 2'/%3E%3C/svg%3E");
+}
+
+/* Todo：List Todo 图标 */
+
+.homepage [data-callout="home-todo"]
+> .callout-title > .callout-icon::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='5' height='5' rx='1'/%3E%3Cpath d='M12 6.5h9M12 16.5h9M3 16l2 2 4-4'/%3E%3C/svg%3E");
+}
+
+/* Dashboard 内容区域 */
+
+.homepage :is(
+    [data-callout="home-recent"],
+    [data-callout="home-todo"]
+) > .callout-content {
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font-size: var(--dashboard-font-size);
+    color: var(--dashboard-text-color);
+
+    background: transparent !important;
+
+    overflow: visible;
+}
+
+/* Recently edited — Obsidian Bases */
+
+/* 隐藏 Bases 工具栏和搜索栏 */
+
+.homepage [data-callout="home-recent"] .bases-header,
+.homepage [data-callout="home-recent"] .bases-search-row {
+    display: none !important;
+}
+
+/* 清理 Bases 容器样式 */
+
+.homepage [data-callout="home-recent"] :is(
+    .bases-embed,
+    .bases-view,
+    .bases-list-container
+) {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none !important;
+
+    font-size: var(--dashboard-font-size);
+}
+
+/* 保留 Bases 原生列表定位机制 */
+
+.homepage [data-callout="home-recent"] .bases-list-item {
+    padding-inline: 0 !important;
+}
+
+/* 文件属性容器 */
+
+.homepage [data-callout="home-recent"]
+.bases-list-item-properties {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 文件列表属性 */
+
+.homepage [data-callout="home-recent"]
+.bases-list-property {
+    display: flex !important;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 隐藏原生列表圆点 */
+
+.homepage [data-callout="home-recent"]
+.bases-list-property > .list-bullet {
+    display: none !important;
+}
+
+/* 文件名容器 */
+
+.homepage [data-callout="home-recent"]
+.bases-rendered-value {
+    display: block !important;
+
+    flex: 1;
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 文件链接 */
+
+.homepage [data-callout="home-recent"]
+.bases-rendered-value > .internal-link {
+    box-sizing: border-box;
+
+    display: flex !important;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    height: calc(var(--dashboard-row-height) - 4px);
+
+    margin: 0 !important;
+    padding: 0 var(--dashboard-row-padding) !important;
+
+    font-size: var(--dashboard-font-size) !important;
+    font-weight: 400 !important;
+    line-height: 1.5;
+
+    color: var(--dashboard-text-color) !important;
+
+    text-decoration: none !important;
+    white-space: nowrap;
+    overflow: hidden;
+
+    background: transparent;
+    border-radius: var(--dashboard-row-radius);
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+/* 文件图标 */
+
+.homepage [data-callout="home-recent"]
+.bases-rendered-value > .internal-link::before {
+    content: "";
+
+    display: block;
+
+    width: var(--dashboard-icon-size);
+    height: var(--dashboard-icon-size);
+
+    flex: 0 0 var(--dashboard-icon-size);
+
+    background-color: var(--dashboard-icon-color);
+
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h8'/%3E%3C/svg%3E");
+
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+
+    transition: background-color 150ms ease;
+}
+
+/* 文件悬停效果 */
+
+.homepage [data-callout="home-recent"]
+.bases-rendered-value > .internal-link:hover {
+    color: var(--text-normal) !important;
+    background-color: var(--dashboard-hover-color);
+}
+
+/* 文件图标悬停 */
+
+.homepage [data-callout="home-recent"]
+.bases-rendered-value > .internal-link:hover::before {
+    background-color: var(--text-normal);
+}
+
+/* Todo — Tasks */
+
+/* Tasks 查询容器 */
+
+.homepage [data-callout="home-todo"]
+.block-language-tasks {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font-size: var(--dashboard-font-size);
+
+    background: transparent !important;
+    border: none !important;
+}
+
+/* 清理任务列表缩进 */
+
+.homepage [data-callout="home-todo"] ul {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    list-style: none !important;
+}
+
+/* 任务行 */
+
+.homepage [data-callout="home-todo"] li.task-list-item {
+    box-sizing: border-box;
+
+    position: relative;
+
+    min-height: var(--dashboard-row-height);
+
+    margin: 0 !important;
+    padding: 3px var(--dashboard-row-padding) !important;
+
+    font-size: var(--dashboard-font-size) !important;
+    font-weight: 400;
+    line-height: 24px;
+
+    color: var(--dashboard-text-color) !important;
+
+    list-style: none !important;
+
+    background: transparent;
+    border-radius: var(--dashboard-row-radius);
+
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+/* 任务正文 */
+
+.homepage [data-callout="home-todo"] .tasks-list-text {
+    font-size: var(--dashboard-font-size) !important;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: inherit !important;
+}
+
+/* 隐藏多余的列表标记 */
+
+.homepage [data-callout="home-todo"]
+li.task-list-item::marker {
+    content: "";
+}
+
+/* 任务复选框 */
+
+.homepage [data-callout="home-todo"]
+input.task-list-item-checkbox {
+    box-sizing: border-box;
+
+    width: var(--dashboard-icon-size);
+    height: var(--dashboard-icon-size);
+
+    margin: 0 8px 0 0 !important;
+
+    vertical-align: -2px;
+
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+/* 任务行悬停效果 */
+
+.homepage [data-callout="home-todo"]
+li.task-list-item:hover {
+    color: var(--text-normal) !important;
+    background-color: var(--dashboard-hover-color);
+}
+
+/* 任务内部链接 */
+
+.homepage [data-callout="home-todo"] .internal-link {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+
+/* 响应式布局 */
+
+/* 窄窗口下自动切换为单栏 */
+
+@container (max-width: 420px) {
+    .homepage [data-callout="home-dashboard"]
+    > .callout-content {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+    }
+}
+
+
+/* 09 — 窄窗口适配 */
+@media (max-width: 600px) {
+    .homepage {
+        --home-logo-size: 48px;
+        --home-title-size: 42px;
+        --file-line-width: 100%;
+        --home-action-gap: 6px;
+        --home-moc-gap: 10px;
+        --home-gap-welcome: 28px;
+    }
+    .homepage .home-action {
+        width: 100%;
+        min-width: 0;
+        font-size: 12px;
+        height: 32px;
+        padding: 0 8px;
+        gap: 5px;
+    }
+    .homepage .home-moc { margin: 0 !important; }
+}

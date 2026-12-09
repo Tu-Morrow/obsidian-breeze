@@ -1,0 +1,12 @@
+{
+  "mappings": [
+    {
+      "path": "assests/Home-1796796113131.webp",
+      "variable": "home-footer-image"
+    },
+    {
+      "variable": "home-logo-image",
+      "path": "assests/obsidian-logo-gradient.svg"
+    }
+  ]
+}

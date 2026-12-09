@@ -1,0 +1,14 @@
+/* Obsidian 笔记内的图片和视�? */
+:is(.markdown-reading-view, .markdown-source-view.mod-cm6)
+  :is(img:not(.link-favicon), video) {
+  box-sizing: border-box;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+}
+
+/* 深色模式使用更暗的灰色边�? */
+body.theme-dark
+  :is(.markdown-reading-view, .markdown-source-view.mod-cm6)
+  :is(img:not(.link-favicon), video) {
+  border-color: #525252;
+}

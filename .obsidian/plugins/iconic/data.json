@@ -1,0 +1,65 @@
+{
+  "biggerIcons": "mobile",
+  "clickableIcons": "desktop",
+  "showAllFileIcons": true,
+  "showAllFolderIcons": false,
+  "minimalFolderIcons": true,
+  "showMarkdownTabIcons": true,
+  "showTitleIcons": true,
+  "showTagPillIcons": false,
+  "showMenuActions": true,
+  "showSuggestionIcons": false,
+  "showQuickSwitcherIcons": true,
+  "showMoveFileIcons": true,
+  "showItemName": "desktop",
+  "useSearchKeywords": "on",
+  "maxSearchResults": 100,
+  "colorPicker1": "list",
+  "colorPicker2": "rgb",
+  "uncolorHover": false,
+  "uncolorDrag": false,
+  "uncolorSelect": false,
+  "uncolorQuick": false,
+  "maxBackups": 2,
+  "dialogState": {
+    "iconMode": true,
+    "emojiMode": false,
+    "rulePage": "file"
+  },
+  "appIcons": {},
+  "tabIcons": {},
+  "fileIcons": {
+    "Home.md": {
+      "icon": "lucide-home"
+    },
+    "Todo.md": {
+      "icon": "lucide-check-check"
+    },
+    "光学工程.md": {
+      "icon": "lucide-mirror-round"
+    },
+    "创作.md": {
+      "icon": "lucide-pen-line"
+    },
+    "知识库": {
+      "icon": "lucide-book-open",
+      "color": "blue"
+    },
+    "知识库.md": {
+      "icon": "lucide-book-open",
+      "color": "blue"
+    },
+    "知识库/2026-12-04.md": {
+      "icon": "lucide-bottle-wine"
+    },
+    "项目管理.md": {
+      "icon": "lucide-target"
+    }
+  },
+  "bookmarkIcons": {},
+  "tagIcons": {},
+  "propertyIcons": {},
+  "ribbonIcons": {},
+  "fileRules": [],
+  "folderRules": []
+}

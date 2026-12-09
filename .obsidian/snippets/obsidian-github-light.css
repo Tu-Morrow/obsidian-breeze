@@ -1,0 +1,32 @@
+/* GitHub 风格 · 浅色模式 */
+body.theme-light {
+  --background-primary: #ffffff;
+  --background-primary-alt: #f6f8fa;
+  --background-secondary: #f6f8fa;
+  --background-secondary-alt: #eaeef2;
+  --background-modifier-border: #d0d7de;
+  --hr-color: #e0e0e0; /* Markdown dividers in reading view and live preview */
+  --background-modifier-hover: #eaeef2;
+  --text-normal: #1f2328;
+  --text-muted: #59636e;
+  --text-faint: #656d76;
+  --text-accent: #0969da;
+  --text-accent-hover: #0550ae;
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--text-accent);
+  --link-external-color-hover: var(--text-accent-hover);
+  --background-gradient: var(--background-secondary);
+}
+body.theme-light:not(.is-mobile) .workspace {
+  background: var(--background-secondary);
+}
+body.theme-light:not(.is-mobile) :is(
+  .workspace-ribbon, .mod-left-split, .mod-right-split, .workspace-tab-header-container
+) { background: var(--background-secondary); }
+body.theme-light:not(.is-mobile) .workspace-ribbon::before {
+  background: var(--background-secondary);
+}
+body.theme-light:not(.is-mobile) .mod-root .workspace-tab-container {
+  background: var(--background-primary);
+}

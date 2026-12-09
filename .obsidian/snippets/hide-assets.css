@@ -1,0 +1,5 @@
+/* 在文件列表中隐藏指定的附件文件夹 */
+.nav-folder-title[data-path$="assests"],
+.nav-folder-title[data-path$="assests"] + .nav-folder-children {
+    display: none !important;
+}

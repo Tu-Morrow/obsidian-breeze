@@ -1,0 +1,15 @@
+{
+  "showRibbon": true,
+  "cssTheme": "Composer Minimal",
+  "showViewHeader": true,
+  "nativeMenus": false,
+  "enabledCssSnippets": [
+    "hide-assets",
+    "page-width",
+    "notion-media-radius",
+    "obsidian-github-light",
+    "homepage"
+  ],
+  "accentColor": "#247cd9",
+  "theme": "moonstone"
+}

@@ -1,0 +1,11 @@
+{
+	"id": "css-resource-variables",
+	"name": "CSS Resource Variables",
+	"version": "1.0.1",
+	"minAppVersion": "1.1.0",
+	"description": "Map a local vault file (image, font, anything) to a CSS custom property, so any theme or snippet can reference your own local files with var().",
+	"author": "ValleytheKnight",
+	"authorUrl": "https://github.com/ValleytheKnight",
+	"fundingUrl": "https://www.buymeacoffee.com/valleytheknight",
+	"isDesktopOnly": false
+}
